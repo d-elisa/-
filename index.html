@@ -124,15 +124,15 @@
     }
 
     .fingerprint {
-      width: 160px;
-      height: 160px;
+      width: 130px;          /* 缩小了指纹按钮 */
+      height: 130px;
       border-radius: 50%;
       border: 2px solid #c9a84c;
       display: flex;
       align-items: center;
       justify-content: center;
       background: rgba(10, 40, 60, 0.6);
-      box-shadow: 0 0 40px #c9a84c88, inset 0 0 30px #1e4a66;
+      box-shadow: 0 0 35px #c9a84c88, inset 0 0 25px #1e4a66;
       transition: all 0.3s;
       cursor: pointer;
       touch-action: none;
@@ -141,8 +141,8 @@
     }
 
     .fingerprint svg {
-      width: 95px;
-      height: 95px;
+      width: 75px;           /* 图标同步缩小 */
+      height: 75px;
       fill: none;
       stroke: #e6d5a8;
       stroke-width: 2.5;
@@ -154,18 +154,18 @@
 
     .fingerprint .hold-hint {
       color: #bea66b;
-      font-size: 0.9rem;
+      font-size: 0.8rem;     /* 提示文字略微缩小 */
       letter-spacing: 0.3em;
-      margin-top: 1.8rem;
+      margin-top: 1.5rem;
       text-transform: uppercase;
       font-weight: 300;
       border-bottom: 1px dashed #a48c4b;
-      padding-bottom: 0.5rem;
+      padding-bottom: 0.4rem;
     }
 
     .fingerprint.pressed {
       transform: scale(0.95);
-      box-shadow: 0 0 60px #f5e7b0, inset 0 0 40px #4f7b93;
+      box-shadow: 0 0 50px #f5e7b0, inset 0 0 35px #4f7b93;
       border-color: #f5e7b0;
     }
 
@@ -382,6 +382,30 @@
       color: #b8a45c;
     }
 
+    /* 事件条目样式 */
+    .event-item {
+      margin-bottom: 1.8rem;
+      padding-bottom: 1.2rem;
+      border-bottom: 1px dashed #a48c4b66;
+    }
+    .event-item:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+    .event-item h3 {
+      color: #e6d5a8;
+      font-size: 1.2rem;
+      margin-bottom: 0.5rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+    }
+    .event-item .event-date {
+      color: #c9a84c;
+      font-weight: 600;
+      margin-right: 0.5rem;
+    }
+
     /* 卡片切换动画 */
     .card.fade-out {
       opacity: 0;
@@ -400,12 +424,12 @@
         letter-spacing: 0.08em;
       }
       .fingerprint {
-        width: 130px;
-        height: 130px;
+        width: 110px;
+        height: 110px;
       }
       .fingerprint svg {
-        width: 70px;
-        height: 70px;
+        width: 60px;
+        height: 60px;
       }
       .card {
         padding: 1.4rem 1.1rem;
@@ -463,7 +487,7 @@
       <div class="hold-hint">长按指纹 · 进入天命</div>
     </div>
 
-    <!-- 3. 主内容 (导航 + 三个资料页面) -->
+    <!-- 3. 主内容 (导航 + 四个资料页面) -->
     <div class="main-content" id="mainContent">
       <div class="header-title">
         <h1>天命</h1>
@@ -483,6 +507,10 @@
         <div class="nav-btn" data-target="bishop">
           <svg viewBox="0 0 24 24" width="24" height="24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
           主教
+        </div>
+        <div class="nav-btn" data-target="events">
+          <svg viewBox="0 0 24 24" width="24" height="24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+          重要事件
         </div>
       </div>
 
@@ -532,6 +560,26 @@
           <div class="sub-section">
             <strong>格言</strong>
             <span>“只要还有一人需要救赎，天命便不会停下脚步。”</span>
+          </div>
+        </div>
+
+        <!-- 重要事件 (新增) -->
+        <div class="card hidden" id="content-events">
+          <div class="card-emblem">📜</div>
+          <h2>
+            <svg viewBox="0 0 24 24" width="24" height="24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+            重要事件
+          </h2>
+          <p>对天命组织而言，以下事件具有极其重要的历史意义，它们塑造了天命的道路，也改变了世界的走向。</p>
+          
+          <div class="event-item">
+            <h3><span class="event-date">1453年</span> 对大明的失败远征</h3>
+            <p>天命为将福音传入东方，组织了一支庞大的远征军前往大明。然而，由于水土不服、补给困难以及对当地形势的误判，远征最终惨败。这次失败让天命意识到，信仰的传播不能仅靠武力，更需要耐心与智慧。此后天命调整了在东方的发展策略，转向更温和的传教方式。</p>
+          </div>
+
+          <div class="event-item">
+            <h3><span class="event-date">1955年</span> 苏联丝构体研究与大崩坏</h3>
+            <p>苏联为了研究天命前远东支部留下的丝构体资料，在秘密实验室中进行了危险实验，最终引发了第一次大崩坏。这场灾难让世界重新认识到天命的重要性，也让苏联恢复了与天命的合作关系。原本就已掌握进全世界的天命，再一次有了重回俄罗斯大地的希望。</p>
           </div>
         </div>
       </div>
@@ -612,11 +660,13 @@
       const contentHistory = document.getElementById('content-history');
       const contentMilitary = document.getElementById('content-military');
       const contentBishop = document.getElementById('content-bishop');
+      const contentEvents = document.getElementById('content-events');
 
       const panels = {
         history: contentHistory,
         military: contentMilitary,
-        bishop: contentBishop
+        bishop: contentBishop,
+        events: contentEvents
       };
 
       function switchPanel(targetKey) {
@@ -638,17 +688,13 @@
         btn.addEventListener('click', () => {
           const target = btn.dataset.target;
           if (target) {
-            // 添加淡出效果（可选，但简单起见直接切换）
             switchPanel(target);
           }
         });
       });
 
-      // 确保默认显示历史（虽然HTML中已经是历史可见，但以防万一）
-      // 初始化：确保历史卡片显示，其他隐藏，按钮状态正确
+      // 初始化默认显示历史
       switchPanel('history');
-
-      // 如果用户点击主教后，再点击历史，一切正常
     })();
   </script>
 </body>
