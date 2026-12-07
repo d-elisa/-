@@ -494,7 +494,7 @@
           <p style="margin-top:1rem; font-size:0.95rem; color:#b8a87c;">—— 他们是天命对抗丝构体的重要力量。</p>
         </div>
 
-        <!-- 主教 -->
+        <!-- 主教（更新后的内容） -->
         <div class="card hidden" id="content-bishop">
           <div class="card-emblem">🕊️</div>
           <h2>
@@ -502,14 +502,20 @@
             圣座主教
           </h2>
           <p><span class="highlight">卡莲·卡斯兰娜</span> 为天命主教，同时亦是梵蒂冈教皇。</p>
-          <p>她是一位富有善良与任性之人，以慈悲之心引领信众，以坚定之手守护真理。</p>
+          <p>他是一位富有善良与任性之人，以慈悲之心引领信众，以坚定之手守护真理。</p>
           <div class="sub-section">
-            <strong>格言</strong>
-            <span>“只要还有一人需要救赎，天命便不会停下脚步。”</span>
+            <strong>生平与任期</strong>
+            <span>卡莲主教担任天命主教已长达500年，并兼任教皇400年。他是在圣女奥托去世3年之后继任成为天命主教的，并于公元1544年正式成为教皇。</span>
+            <strong>治世功绩</strong>
+            <span>在卡莲的带领下，天命将主的教义几乎带到了全世界。虽然在19世纪末澳洲爆发叛乱并宣布独立，但卡莲主教率领的天命仍然屹立不倒。</span>
+            <strong>民间评价</strong>
+            <span>信众称他为“不灭的牧者”，亦有人私下议论他的任性——但无人否认，他是天命漫长历史中最具生命力的领袖。</span>
+            <strong>现状</strong>
+            <span>直到2026年，主教仍然统治着天命。</span>
           </div>
         </div>
 
-        <!-- 重要事件（新增第四个框） -->
+        <!-- 重要事件 -->
         <div class="card hidden" id="content-events">
           <div class="card-emblem">📜</div>
           <h2>
@@ -544,7 +550,6 @@
       let isPressed = false;
       let isActivated = false;
 
-      // 圣经文字显示后过渡到指纹
       setTimeout(() => {
         introScreen.classList.add('hidden');
         setTimeout(() => {
@@ -552,7 +557,6 @@
         }, 150);
       }, 2800);
 
-      // 指纹长按
       function startPress(e) {
         e.preventDefault();
         if (isActivated) return;
@@ -588,7 +592,6 @@
       document.addEventListener('mouseup', () => { if (isPressed) cancelPress(); });
       document.addEventListener('touchend', () => { if (isPressed) cancelPress(); });
 
-      // 导航切换
       const navBtns = document.querySelectorAll('.nav-btn');
       const panels = {
         history: document.getElementById('content-history'),
@@ -610,7 +613,6 @@
         });
       });
 
-      // 默认显示历史
       switchPanel('history');
     })();
   </script>
