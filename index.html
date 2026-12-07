@@ -22,7 +22,7 @@
       position: relative;
     }
 
-    /* 梵蒂冈国徽背景图案 (装饰性重复) */
+    /* 梵蒂冈国徽背景图案 */
     .vatican-bg {
       position: fixed;
       top: 0;
@@ -44,7 +44,6 @@
       100% { background-position: 200px 200px; }
     }
 
-    /* 主容器 */
     .app {
       position: relative;
       width: 100%;
@@ -124,15 +123,15 @@
     }
 
     .fingerprint {
-      width: 130px;          /* 缩小了指纹按钮 */
-      height: 130px;
+      width: 120px;
+      height: 120px;
       border-radius: 50%;
       border: 2px solid #c9a84c;
       display: flex;
       align-items: center;
       justify-content: center;
       background: rgba(10, 40, 60, 0.6);
-      box-shadow: 0 0 35px #c9a84c88, inset 0 0 25px #1e4a66;
+      box-shadow: 0 0 30px #c9a84c88, inset 0 0 20px #1e4a66;
       transition: all 0.3s;
       cursor: pointer;
       touch-action: none;
@@ -141,8 +140,8 @@
     }
 
     .fingerprint svg {
-      width: 75px;           /* 图标同步缩小 */
-      height: 75px;
+      width: 68px;
+      height: 68px;
       fill: none;
       stroke: #e6d5a8;
       stroke-width: 2.5;
@@ -154,9 +153,9 @@
 
     .fingerprint .hold-hint {
       color: #bea66b;
-      font-size: 0.8rem;     /* 提示文字略微缩小 */
+      font-size: 0.75rem;
       letter-spacing: 0.3em;
-      margin-top: 1.5rem;
+      margin-top: 1.2rem;
       text-transform: uppercase;
       font-weight: 300;
       border-bottom: 1px dashed #a48c4b;
@@ -165,11 +164,11 @@
 
     .fingerprint.pressed {
       transform: scale(0.95);
-      box-shadow: 0 0 50px #f5e7b0, inset 0 0 35px #4f7b93;
+      box-shadow: 0 0 50px #f5e7b0, inset 0 0 30px #4f7b93;
       border-color: #f5e7b0;
     }
 
-    /* 主内容 (长按成功后显示) */
+    /* 主内容 */
     .main-content {
       width: 100%;
       height: 100%;
@@ -192,18 +191,10 @@
       visibility: visible;
     }
 
-    .main-content::-webkit-scrollbar {
-      width: 6px;
-    }
-    .main-content::-webkit-scrollbar-track {
-      background: #0a1f2e;
-    }
-    .main-content::-webkit-scrollbar-thumb {
-      background: #a48c4b;
-      border-radius: 4px;
-    }
+    .main-content::-webkit-scrollbar { width: 6px; }
+    .main-content::-webkit-scrollbar-track { background: #0a1f2e; }
+    .main-content::-webkit-scrollbar-thumb { background: #a48c4b; border-radius: 4px; }
 
-    /* 标题区域 */
     .header-title {
       text-align: center;
       margin-top: 0.5rem;
@@ -282,9 +273,7 @@
       flex-shrink: 0;
     }
 
-    .nav-btn.active svg {
-      fill: #f5e7b0;
-    }
+    .nav-btn.active svg { fill: #f5e7b0; }
 
     /* 内容展示区 */
     .content-panel {
@@ -312,10 +301,7 @@
     .card::before {
       content: '';
       position: absolute;
-      top: 6px;
-      left: 6px;
-      right: 6px;
-      bottom: 6px;
+      top: 6px; left: 6px; right: 6px; bottom: 6px;
       border: 1px solid #a48c4b44;
       pointer-events: none;
     }
@@ -333,11 +319,7 @@
       font-weight: 500;
     }
 
-    .card h2 svg {
-      width: 1.8rem;
-      height: 1.8rem;
-      fill: #c9a84c;
-    }
+    .card h2 svg { width: 1.8rem; height: 1.8rem; fill: #c9a84c; }
 
     .card p {
       font-size: 1rem;
@@ -382,7 +364,7 @@
       color: #b8a45c;
     }
 
-    /* 事件条目样式 */
+    /* 事件条目 */
     .event-item {
       margin-bottom: 1.8rem;
       padding-bottom: 1.2rem;
@@ -406,63 +388,28 @@
       margin-right: 0.5rem;
     }
 
-    /* 卡片切换动画 */
-    .card.fade-out {
-      opacity: 0;
-    }
+    .hidden { display: none !important; }
 
-    /* 隐藏状态 */
-    .hidden {
-      display: none !important;
-    }
-
-    /* 响应式微调 */
     @media (max-width: 600px) {
-      .bible-verse {
-        font-size: 1rem;
-        padding: 1.2rem 0.8rem;
-        letter-spacing: 0.08em;
-      }
-      .fingerprint {
-        width: 110px;
-        height: 110px;
-      }
-      .fingerprint svg {
-        width: 60px;
-        height: 60px;
-      }
-      .card {
-        padding: 1.4rem 1.1rem;
-      }
-      .nav-btn {
-        flex: 1 1 120px;
-        font-size: 0.9rem;
-        padding: 0.7rem 0.6rem;
-        gap: 0.4rem;
-      }
-      .nav-btn svg {
-        width: 1.1rem;
-        height: 1.1rem;
-      }
+      .bible-verse { font-size: 1rem; padding: 1.2rem 0.8rem; letter-spacing: 0.08em; }
+      .fingerprint { width: 100px; height: 100px; }
+      .fingerprint svg { width: 56px; height: 56px; }
+      .card { padding: 1.4rem 1.1rem; }
+      .nav-btn { flex: 1 1 120px; font-size: 0.9rem; padding: 0.7rem 0.6rem; gap: 0.4rem; }
+      .nav-btn svg { width: 1.1rem; height: 1.1rem; }
     }
 
     @media (max-width: 400px) {
-      .nav-bar {
-        gap: 0.6rem;
-      }
-      .nav-btn {
-        flex: 1 1 100%;
-        max-width: none;
-      }
+      .nav-bar { gap: 0.6rem; }
+      .nav-btn { flex: 1 1 100%; max-width: none; }
     }
   </style>
 </head>
 <body>
-  <!-- 梵蒂冈国徽背景层 -->
   <div class="vatican-bg"></div>
 
   <div class="app">
-    <!-- 1. 圣经结局文字 -->
+    <!-- 圣经结局文字 -->
     <div class="intro-screen" id="introScreen">
       <div class="bible-verse">
         “我又看见一个新天新地，<br>
@@ -472,10 +419,9 @@
       </div>
     </div>
 
-    <!-- 2. 指纹长按进入 -->
+    <!-- 指纹长按 -->
     <div class="fingerprint-area" id="fingerprintArea">
       <div class="fingerprint" id="fingerprint">
-        <!-- 指纹SVG图标 -->
         <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
           <path d="M50 10 C25 10 10 30 10 50 C10 70 25 90 50 90 C75 90 90 70 90 50 C90 30 75 10 50 10 Z" stroke="currentColor" fill="none" stroke-width="2.5"/>
           <path d="M50 22 C35 22 22 35 22 50 C22 65 35 78 50 78 C65 78 78 65 78 50 C78 35 65 22 50 22 Z" stroke="currentColor" fill="none" stroke-width="2.5"/>
@@ -487,14 +433,14 @@
       <div class="hold-hint">长按指纹 · 进入天命</div>
     </div>
 
-    <!-- 3. 主内容 (导航 + 四个资料页面) -->
+    <!-- 主内容 -->
     <div class="main-content" id="mainContent">
       <div class="header-title">
         <h1>天命</h1>
         <p>PROVIDENCE · 梵蒂冈 · 普世圣座</p>
       </div>
 
-      <!-- 导航横框 -->
+      <!-- 四个导航框 -->
       <div class="nav-bar">
         <div class="nav-btn active" data-target="history">
           <svg viewBox="0 0 24 24" width="24" height="24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
@@ -514,7 +460,7 @@
         </div>
       </div>
 
-      <!-- 内容展示区 -->
+      <!-- 内容区 -->
       <div class="content-panel">
         <!-- 天命历史 -->
         <div class="card" id="content-history">
@@ -563,7 +509,7 @@
           </div>
         </div>
 
-        <!-- 重要事件 (新增) -->
+        <!-- 重要事件（新增第四个框） -->
         <div class="card hidden" id="content-events">
           <div class="card-emblem">📜</div>
           <h2>
@@ -571,7 +517,7 @@
             重要事件
           </h2>
           <p>对天命组织而言，以下事件具有极其重要的历史意义，它们塑造了天命的道路，也改变了世界的走向。</p>
-          
+
           <div class="event-item">
             <h3><span class="event-date">1453年</span> 对大明的失败远征</h3>
             <p>天命为将福音传入东方，组织了一支庞大的远征军前往大明。然而，由于水土不服、补给困难以及对当地形势的误判，远征最终惨败。这次失败让天命意识到，信仰的传播不能仅靠武力，更需要耐心与智慧。此后天命调整了在东方的发展策略，转向更温和的传教方式。</p>
@@ -593,13 +539,12 @@
       const fingerprint = document.getElementById('fingerprint');
       const mainContent = document.getElementById('mainContent');
 
-      // 指纹长按相关变量
       let pressTimer = null;
-      let longPressDuration = 800;
+      const longPressDuration = 800;
       let isPressed = false;
       let isActivated = false;
 
-      // 1. 显示圣经文字，2.5秒后过渡到指纹区
+      // 圣经文字显示后过渡到指纹
       setTimeout(() => {
         introScreen.classList.add('hidden');
         setTimeout(() => {
@@ -607,15 +552,13 @@
         }, 150);
       }, 2800);
 
-      // 2. 指纹长按逻辑
+      // 指纹长按
       function startPress(e) {
         e.preventDefault();
         if (isActivated) return;
         isPressed = true;
         fingerprint.classList.add('pressed');
-
         if (pressTimer) clearTimeout(pressTimer);
-
         pressTimer = setTimeout(() => {
           if (isPressed && !isActivated) {
             isActivated = true;
@@ -624,9 +567,7 @@
             fingerprintArea.style.opacity = '0';
             fingerprintArea.style.visibility = 'hidden';
             mainContent.classList.add('visible');
-            setTimeout(() => {
-              fingerprintArea.style.display = 'none';
-            }, 800);
+            setTimeout(() => { fingerprintArea.style.display = 'none'; }, 800);
           }
         }, longPressDuration);
       }
@@ -634,10 +575,7 @@
       function cancelPress() {
         isPressed = false;
         fingerprint.classList.remove('pressed');
-        if (pressTimer) {
-          clearTimeout(pressTimer);
-          pressTimer = null;
-        }
+        if (pressTimer) { clearTimeout(pressTimer); pressTimer = null; }
       }
 
       fingerprint.addEventListener('mousedown', startPress);
@@ -647,53 +585,32 @@
       fingerprint.addEventListener('touchend', cancelPress);
       fingerprint.addEventListener('touchcancel', cancelPress);
       fingerprint.addEventListener('contextmenu', (e) => e.preventDefault());
+      document.addEventListener('mouseup', () => { if (isPressed) cancelPress(); });
+      document.addEventListener('touchend', () => { if (isPressed) cancelPress(); });
 
-      document.addEventListener('mouseup', () => {
-        if (isPressed) cancelPress();
-      });
-      document.addEventListener('touchend', () => {
-        if (isPressed) cancelPress();
-      });
-
-      // ========== 页面导航切换逻辑 ==========
+      // 导航切换
       const navBtns = document.querySelectorAll('.nav-btn');
-      const contentHistory = document.getElementById('content-history');
-      const contentMilitary = document.getElementById('content-military');
-      const contentBishop = document.getElementById('content-bishop');
-      const contentEvents = document.getElementById('content-events');
-
       const panels = {
-        history: contentHistory,
-        military: contentMilitary,
-        bishop: contentBishop,
-        events: contentEvents
+        history: document.getElementById('content-history'),
+        military: document.getElementById('content-military'),
+        bishop: document.getElementById('content-bishop'),
+        events: document.getElementById('content-events')
       };
 
       function switchPanel(targetKey) {
-        // 隐藏所有卡片
-        Object.values(panels).forEach(panel => {
-          if (panel) panel.classList.add('hidden');
-        });
-        // 显示目标卡片
-        if (panels[targetKey]) {
-          panels[targetKey].classList.remove('hidden');
-        }
-        // 更新按钮激活状态
-        navBtns.forEach(btn => {
-          btn.classList.toggle('active', btn.dataset.target === targetKey);
-        });
+        Object.values(panels).forEach(panel => { if (panel) panel.classList.add('hidden'); });
+        if (panels[targetKey]) panels[targetKey].classList.remove('hidden');
+        navBtns.forEach(btn => { btn.classList.toggle('active', btn.dataset.target === targetKey); });
       }
 
       navBtns.forEach(btn => {
         btn.addEventListener('click', () => {
           const target = btn.dataset.target;
-          if (target) {
-            switchPanel(target);
-          }
+          if (target) switchPanel(target);
         });
       });
 
-      // 初始化默认显示历史
+      // 默认显示历史
       switchPanel('history');
     })();
   </script>
