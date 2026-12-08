@@ -40,7 +40,7 @@
       background: radial-gradient(circle at center, #0e2b3d 0%, #05131f 100%);
       z-index: 100; padding: 1.5rem;
     }
-    .intro-screen.hidden { display: none; }
+    .intro-screen.hidden { display: none !important; }
 
     .bible-verse {
       color: #d9c28b;
@@ -57,7 +57,7 @@
     /* ===== 2. 指纹区域 ===== */
     .fingerprint-area {
       position: absolute; inset: 0;
-      display: none; /* 默认隐藏，JS控制 */
+      display: none;
       flex-direction: column; align-items: center; justify-content: center;
       background: radial-gradient(circle at center, #0e2b3d 0%, #05131f 100%);
       z-index: 110; padding: 1.5rem; overflow: hidden;
@@ -185,7 +185,6 @@
     }
     .header-title p { color: #c9b87c; letter-spacing: 0.5em; font-size: 0.85rem; margin-top: 0.5rem; opacity: 0.9; }
 
-    /* 四个导航框横排 */
     .nav-bar {
       display: flex; flex-direction: row; flex-wrap: nowrap;
       justify-content: center; align-items: stretch; gap: 0.7rem;
@@ -457,4 +456,22 @@
       }, 2800);
 
       function startPress(e) {
-        e.preventDefault
+        e.preventDefault();
+        if (isActivated) return;
+        isPressed = true;
+        fingerprint.classList.add('pressed');
+
+        if (pressTimer) clearTimeout(pressTimer);
+
+        pressTimer = setTimeout(function() {
+          if (isPressed && !isActivated) {
+            isActivated = true;
+            fingerprint.classList.remove('pressed');
+            fingerprintArea.classList.remove('active');
+            transitionScreen.classList.add('active');
+
+            // 过场动画展示 3 秒后进入主内容
+            setTimeout(function() {
+              transitionScreen.classList.remove('active');
+              mainContent.classList.add('visible');
+            }, 3000);
