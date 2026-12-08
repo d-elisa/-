@@ -41,39 +41,11 @@
       padding: 1.5rem;
     }
 
-    .app[data-stage="verse"]   .stage-verse   { display: flex; }
     .app[data-stage="finger"]  .stage-finger  { display: flex; }
     .app[data-stage="transit"] .stage-transit { display: flex; }
     .app[data-stage="main"]    .stage-main    { display: flex; }
 
-    /* ========== 1. 圣经文字 ========== */
-    .stage-verse {
-      background: radial-gradient(circle at center, #0e2b3d 0%, #05131f 100%);
-      z-index: 110;
-      cursor: pointer;
-    }
-
-    .bible-verse {
-      color: #d9c28b;
-      font-size: clamp(1.1rem, 5vw, 2rem);
-      letter-spacing: 0.12em;
-      text-shadow: 0 0 18px rgba(200,170,80,0.6);
-      font-weight: 400; line-height: 2.2; max-width: 900px;
-      border-top: 1px solid #a48c4b; border-bottom: 1px solid #a48c4b;
-      padding: 2rem 1rem;
-      background: rgba(0,0,0,0.25); backdrop-filter: blur(2px);
-      text-align: center;
-    }
-    .bible-verse span { display: block; font-size: 0.8em; color: #b8a87c; margin-top: 1rem; letter-spacing: 0.2em; }
-
-    .click-hint {
-      color: #b8a87c; font-size: 0.7rem; letter-spacing: 0.35em;
-      text-transform: uppercase; margin-top: 2.5rem; opacity: 0.7;
-      animation: hintPulse 2s ease-in-out infinite;
-    }
-    @keyframes hintPulse { 0%,100% { opacity: 0.4; } 50% { opacity: 0.9; } }
-
-    /* ========== 2. 指纹 ========== */
+    /* ========== 指纹页 ========== */
     .stage-finger {
       background: radial-gradient(circle at center, #0e2b3d 0%, #05131f 100%);
       z-index: 105;
@@ -85,7 +57,7 @@
     .fp-deco.cross-left { bottom: 10%; left: 4%; font-size: 4rem; transform: rotate(-15deg); }
     .fp-deco.cross-right { bottom: 16%; right: 5%; font-size: 3.5rem; transform: rotate(10deg); }
 
-    /* 连接状态文字区域 */
+    /* 连接状态文字 */
     .connection-lines {
       display: flex;
       flex-direction: column;
@@ -167,7 +139,7 @@
       position: relative; z-index: 5;
     }
 
-    /* ========== 3. 过场 ========== */
+    /* ========== 过场 ========== */
     .stage-transit {
       background: radial-gradient(circle at center, #0e2b3d 0%, #05131f 100%);
       z-index: 120;
@@ -209,7 +181,7 @@
     .cross-row { display: flex; gap: 2rem; align-items: center; justify-content: center; margin-bottom: 1rem; }
     .cross-row .small-cross { font-size: 2rem; color: #c9a84c; opacity: 0.6; animation: crossGlow 3s ease-in-out infinite 0.5s; }
 
-    /* ========== 4. 主内容 ========== */
+    /* ========== 主内容 ========== */
     .stage-main {
       z-index: 50;
       justify-content: flex-start;
@@ -293,7 +265,6 @@
     .hidden { display: none !important; }
 
     @media (max-width: 600px) {
-      .bible-verse { font-size: 1rem; padding: 1.2rem 0.8rem; letter-spacing: 0.08em; }
       .fingerprint { width: 115px; height: 115px; }
       .fingerprint svg { width: 65px; height: 65px; }
       .fp-title { font-size: 1rem; }
@@ -310,7 +281,6 @@
       .cross-symbol { font-size: 3rem; }
       .cross-row .small-cross { font-size: 1.5rem; }
       .transition-text { font-size: 0.75rem; }
-      .click-hint { font-size: 0.6rem; margin-top: 1.8rem; }
     }
     @media (max-width: 380px) {
       .nav-btn { font-size: 0.6rem; min-width: 65px; padding: 0.5rem 0.2rem; }
@@ -321,20 +291,9 @@
 <body>
   <div class="vatican-bg"></div>
 
-  <!-- data-stage 状态机 -->
-  <div class="app" id="app" data-stage="verse">
-    <!-- ===== 阶段 1：圣经文字 ===== -->
-    <div class="stage stage-verse" id="stageVerse">
-      <div class="bible-verse">
-        “我又看见一个新天新地，<br>
-        因为先前的天地已经过去了，<br>
-        海也不再有了。”<br>
-        <span>—— 启示录 21:1</span>
-      </div>
-      <div class="click-hint">点击任意处 · 继续</div>
-    </div>
-
-    <!-- ===== 阶段 2：指纹 ===== -->
+  <!-- 默认直接进入指纹阶段 -->
+  <div class="app" id="app" data-stage="finger">
+    <!-- ===== 指纹页 ===== -->
     <div class="stage stage-finger" id="stageFinger">
       <div class="fp-deco cross-top">✝</div>
       <div class="fp-deco cross-left">✝</div>
@@ -370,7 +329,7 @@
       <div class="hold-hint">长按指纹 · 进入天命</div>
     </div>
 
-    <!-- ===== 阶段 3：过场 ===== -->
+    <!-- ===== 过场 ===== -->
     <div class="stage stage-transit" id="stageTransit">
       <svg class="vatican-flag" viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg">
         <rect x="0" y="0" width="150" height="200" fill="#FFE100" />
@@ -395,7 +354,7 @@
       <div class="transition-text">Sancta Sedes · 天命永恒</div>
     </div>
 
-    <!-- ===== 阶段 4：主内容 ===== -->
+    <!-- ===== 主内容 ===== -->
     <div class="stage stage-main" id="stageMain">
       <div class="header-title">
         <h1>天命</h1>
@@ -473,4 +432,82 @@
         </div>
 
         <div class="card hidden" id="content-events">
-          <div class="card-em
+          <div class="card-emblem">📜</div>
+          <h2>
+            <svg viewBox="0 0 24 24" width="24" height="24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+            重要事件
+          </h2>
+          <p>对天命组织而言，以下事件具有极其重要的历史意义，它们塑造了天命的道路，也改变了世界的走向。</p>
+
+          <div class="event-item">
+            <h3><span class="event-date">1453年</span> 对大明的失败远征</h3>
+            <p>天命为将福音传入东方，组织了一支庞大的远征军前往大明。然而，由于水土不服、补给困难以及对当地形势的误判，远征最终惨败。这次失败让天命意识到，信仰的传播不能仅靠武力，更需要耐心与智慧。此后天命调整了在东方的发展策略，转向更温和的传教方式。</p>
+          </div>
+
+          <div class="event-item">
+            <h3><span class="event-date">1955年</span> 苏联丝构体研究与大崩坏</h3>
+            <p>苏联为了研究天命前远东支部留下的丝构体资料，在秘密实验室中进行了危险实验，最终引发了第一次大崩坏。这场灾难让世界重新认识到天命的重要性，也让苏联恢复了与天命的合作关系。原本就已掌握进全世界的天命，再一次有了重回俄罗斯大地的希望。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      var app = document.getElementById('app');
+      var fingerprint = document.getElementById('fingerprint');
+      var connectionLines = document.querySelectorAll('.conn-line');
+
+      var pressTimer = null;
+      var longPressDuration = 1500; // 加长到1.5秒，给四行文字留出展示时间
+      var isPressed = false;
+      var isActivated = false;
+      var lineTimers = [];
+
+      // 清除所有连接文字
+      function resetConnectionLines() {
+        connectionLines.forEach(function(el) {
+          el.classList.remove('show', 'success');
+        });
+        lineTimers.forEach(function(t) { clearTimeout(t); });
+        lineTimers = [];
+      }
+
+      // 逐行显示连接状态
+      function showConnectionLines() {
+        resetConnectionLines();
+        connectionLines.forEach(function(el, index) {
+          var timer = setTimeout(function() {
+            el.classList.add('show');
+            if (index === 3) {
+              el.classList.add('success');
+            }
+          }, index * 300); // 每行间隔 300ms
+          lineTimers.push(timer);
+        });
+      }
+
+      // 开始长按
+      function startPress(e) {
+        e.preventDefault();
+        if (isActivated) return;
+        isPressed = true;
+        fingerprint.classList.add('pressed');
+        showConnectionLines();
+
+        if (pressTimer) clearTimeout(pressTimer);
+
+        pressTimer = setTimeout(function() {
+          if (isPressed && !isActivated) {
+            isActivated = true;
+            fingerprint.classList.remove('pressed');
+            resetConnectionLines();
+
+            // 进入过场
+            app.dataset.stage = 'transit';
+
+            // 3秒过场后进入主内容
+            setTimeout(function() {
+              app.dataset.stage = 'main';
+            }, 3000);
