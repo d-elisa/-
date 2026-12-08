@@ -67,6 +67,7 @@
       min-height: 6.5rem;
       position: relative;
       z-index: 5;
+      pointer-events: none;
     }
 
     .conn-line {
@@ -80,31 +81,26 @@
       font-family: 'Georgia', 'Times New Roman', serif;
     }
 
-    .conn-line.show {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    .conn-line.success {
-      color: #f5e7b0;
-      text-shadow: 0 0 12px #d4af37;
-    }
+    .conn-line.show { opacity: 1; transform: translateY(0); }
+    .conn-line.success { color: #f5e7b0; text-shadow: 0 0 12px #d4af37; }
 
     .fp-title {
       color: #e6d5a8; font-size: clamp(1.1rem, 4vw, 1.5rem);
       letter-spacing: 0.35em; text-transform: uppercase;
       margin-bottom: 0.5rem; text-shadow: 0 0 18px #d4af37;
       font-weight: 400; text-align: center; position: relative; z-index: 5;
+      pointer-events: none;
     }
     .fp-subtitle {
       color: #b8a87c; font-size: 0.7rem; letter-spacing: 0.3em;
       margin-bottom: 1.8rem; text-align: center; opacity: 0.8;
-      position: relative; z-index: 5;
+      position: relative; z-index: 5; pointer-events: none;
     }
     .fp-divider {
       width: 80px; height: 1px;
       background: linear-gradient(90deg, transparent, #c9a84c, transparent);
       margin: 0 auto 1.6rem; position: relative; z-index: 5;
+      pointer-events: none;
     }
 
     .fingerprint {
@@ -113,9 +109,15 @@
       display: flex; align-items: center; justify-content: center;
       background: radial-gradient(circle at center, rgba(20,55,80,0.9), rgba(6,20,32,0.9));
       box-shadow: 0 0 35px #c9a84c88, inset 0 0 25px #1e4a66;
-      transition: all 0.3s; cursor: pointer; touch-action: none;
-      user-select: none; -webkit-tap-highlight-color: transparent;
-      position: relative; z-index: 10; margin-top: 0.3rem;
+      transition: all 0.3s;
+      cursor: pointer;
+      touch-action: none;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      position: relative;
+      z-index: 20;
+      margin-top: 0.3rem;
+      pointer-events: auto;
     }
     .fingerprint::after {
       content: ''; position: absolute; inset: -10px; border-radius: 50%;
@@ -128,6 +130,7 @@
       width: 82px; height: 82px; stroke: #e6d5a8; stroke-width: 1.8;
       stroke-linecap: round; stroke-linejoin: round;
       filter: drop-shadow(0 0 8px #d4af37); opacity: 0.95; fill: none;
+      pointer-events: none;
     }
     .fingerprint.pressed { transform: scale(0.94); box-shadow: 0 0 55px #f5e7b0, inset 0 0 35px #4f7b93; border-color: #f5e7b0; }
     .fingerprint.pressed::after { animation: none; opacity: 0; }
@@ -136,7 +139,7 @@
       color: #bea66b; font-size: 0.8rem; letter-spacing: 0.3em;
       margin-top: 1.8rem; text-transform: uppercase; font-weight: 300;
       border-bottom: 1px dashed #a48c4b; padding-bottom: 0.4rem;
-      position: relative; z-index: 5;
+      position: relative; z-index: 5; pointer-events: none;
     }
 
     /* ========== 过场 ========== */
@@ -460,12 +463,11 @@
       var connectionLines = document.querySelectorAll('.conn-line');
 
       var pressTimer = null;
-      var longPressDuration = 1500; // 加长到1.5秒，给四行文字留出展示时间
+      var longPressDuration = 1500;
       var isPressed = false;
       var isActivated = false;
       var lineTimers = [];
 
-      // 清除所有连接文字
       function resetConnectionLines() {
         connectionLines.forEach(function(el) {
           el.classList.remove('show', 'success');
@@ -474,40 +476,10 @@
         lineTimers = [];
       }
 
-      // 逐行显示连接状态
       function showConnectionLines() {
         resetConnectionLines();
         connectionLines.forEach(function(el, index) {
           var timer = setTimeout(function() {
             el.classList.add('show');
-            if (index === 3) {
-              el.classList.add('success');
-            }
-          }, index * 300); // 每行间隔 300ms
-          lineTimers.push(timer);
-        });
-      }
-
-      // 开始长按
-      function startPress(e) {
-        e.preventDefault();
-        if (isActivated) return;
-        isPressed = true;
-        fingerprint.classList.add('pressed');
-        showConnectionLines();
-
-        if (pressTimer) clearTimeout(pressTimer);
-
-        pressTimer = setTimeout(function() {
-          if (isPressed && !isActivated) {
-            isActivated = true;
-            fingerprint.classList.remove('pressed');
-            resetConnectionLines();
-
-            // 进入过场
-            app.dataset.stage = 'transit';
-
-            // 3秒过场后进入主内容
-            setTimeout(function() {
-              app.dataset.stage = 'main';
-            }, 3000);
+            if (index === 3) el.classList.add('success');
+          },
