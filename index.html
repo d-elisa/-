@@ -22,7 +22,6 @@
       position: relative;
     }
 
-    /* 梵蒂冈国徽背景图案 */
     .vatican-bg {
       position: fixed;
       top: 0; left: 0;
@@ -33,7 +32,6 @@
       background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100"><g fill="%23c9a84c" opacity="0.5"><path d="M50 10 L60 40 L90 40 L65 58 L75 88 L50 70 L25 88 L35 58 L10 40 L40 40 Z"/><circle cx="50" cy="50" r="8" fill="none" stroke="%23c9a84c" stroke-width="2"/></g></svg>');
       background-repeat: repeat;
       background-size: 180px 180px;
-      background-position: 0 0;
       animation: slowDrift 90s linear infinite;
     }
 
@@ -54,7 +52,7 @@
       padding: 1rem;
     }
 
-    /* ========== 圣经结局文字 ========== */
+    /* ========== 1. 圣经结局文字 ========== */
     .intro-screen {
       position: absolute;
       inset: 0;
@@ -98,7 +96,7 @@
       letter-spacing: 0.2em;
     }
 
-    /* ========== 指纹长按区域 ========== */
+    /* ========== 2. 指纹长按区域 ========== */
     .fingerprint-area {
       position: absolute;
       inset: 0;
@@ -109,7 +107,7 @@
       background: radial-gradient(circle at center, #0e2b3d 0%, #05131f 100%);
       opacity: 0;
       visibility: hidden;
-      transition: opacity 1s ease 0.3s, visibility 1s;
+      transition: opacity 1s ease, visibility 1s;
       z-index: 110;
       pointer-events: none;
       padding: 1.5rem;
@@ -122,7 +120,6 @@
       pointer-events: auto;
     }
 
-    /* 指纹区域装饰元素 */
     .fp-deco {
       position: absolute;
       color: #c9a84c;
@@ -136,7 +133,6 @@
     .fp-deco.cross-left { bottom: 12%; left: 5%; font-size: 4.5rem; transform: rotate(-15deg); }
     .fp-deco.cross-right { bottom: 18%; right: 6%; font-size: 3.8rem; transform: rotate(10deg); }
 
-    /* 指纹提示文字 */
     .fp-title {
       color: #e6d5a8;
       font-size: clamp(1.2rem, 4vw, 1.6rem);
@@ -170,7 +166,6 @@
       z-index: 5;
     }
 
-    /* 指纹按钮 */
     .fingerprint {
       width: 140px;
       height: 140px;
@@ -243,7 +238,7 @@
       z-index: 5;
     }
 
-    /* ========== 过场动画（梵蒂冈旗帜与十字架） ========== */
+    /* ========== 3. 过场动画 ========== */
     .transition-screen {
       position: absolute;
       inset: 0;
@@ -270,7 +265,7 @@
       width: min(280px, 65vw);
       height: auto;
       margin-bottom: 2rem;
-      animation: flagAppear 2s ease-out forwards;
+      animation: flagAppear 1.8s ease-out forwards;
       filter: drop-shadow(0 0 30px #d4af37aa);
       opacity: 0;
       transform: scale(0.8);
@@ -327,13 +322,13 @@
       animation: crossGlow 3s ease-in-out infinite 0.5s;
     }
 
-    /* ========== 主内容 ========== */
+    /* ========== 4. 主内容 ========== */
     .main-content {
       width: 100%;
       height: 100%;
       opacity: 0;
       visibility: hidden;
-      transition: opacity 1.2s ease 0.3s, visibility 1.2s;
+      transition: opacity 1.2s ease, visibility 1.2s;
       display: flex;
       flex-direction: column;
       background: transparent;
@@ -378,7 +373,7 @@
       opacity: 0.9;
     }
 
-    /* ========== 导航横框组（横排） ========== */
+    /* 四个导航框（横排） */
     .nav-bar {
       display: flex;
       flex-direction: row;
@@ -445,7 +440,6 @@
 
     .nav-btn.active svg { fill: #f5e7b0; }
 
-    /* ========== 内容展示区 ========== */
     .content-panel {
       flex: 1;
       display: flex;
@@ -534,7 +528,6 @@
       color: #b8a45c;
     }
 
-    /* 事件条目 */
     .event-item {
       margin-bottom: 1.8rem;
       padding-bottom: 1.2rem;
@@ -560,7 +553,6 @@
 
     .hidden { display: none !important; }
 
-    /* ========== 响应式 ========== */
     @media (max-width: 600px) {
       .bible-verse { font-size: 1rem; padding: 1.2rem 0.8rem; letter-spacing: 0.08em; }
       .fingerprint { width: 115px; height: 115px; }
@@ -589,7 +581,7 @@
   <div class="vatican-bg"></div>
 
   <div class="app">
-    <!-- ========== 1. 圣经结局文字 ========== -->
+    <!-- 1. 圣经结局文字 -->
     <div class="intro-screen" id="introScreen">
       <div class="bible-verse">
         “我又看见一个新天新地，<br>
@@ -599,9 +591,8 @@
       </div>
     </div>
 
-    <!-- ========== 2. 指纹长按区域 ========== -->
+    <!-- 2. 指纹长按区域 -->
     <div class="fingerprint-area" id="fingerprintArea">
-      <!-- 装饰十字架 -->
       <div class="fp-deco cross-top">✝</div>
       <div class="fp-deco cross-left">✝</div>
       <div class="fp-deco cross-right">✝</div>
@@ -610,58 +601,42 @@
       <div class="fp-subtitle">PROVIDENCE · VATICAN</div>
       <div class="fp-divider"></div>
 
-      <!-- 指纹按钮 -->
       <div class="fingerprint" id="fingerprint">
-        <!-- 更真实的指纹 SVG -->
         <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-          <!-- 外轮廓 -->
           <path d="M50 8 C24 8 8 26 8 50 C8 74 24 92 50 92 C76 92 92 74 92 50 C92 26 76 8 50 8 Z" stroke="currentColor" fill="none" stroke-width="1.8"/>
-          <!-- 第一圈纹路 -->
           <path d="M50 20 C33 20 20 33 20 50 C20 67 33 80 50 80 C67 80 80 67 80 50 C80 33 67 20 50 20 Z" stroke="currentColor" fill="none" stroke-width="1.6"/>
-          <!-- 第二圈纹路 -->
           <path d="M50 30 C39 30 30 39 30 50 C30 61 39 70 50 70 C61 70 70 61 70 50 C70 39 61 30 50 30 Z" stroke="currentColor" fill="none" stroke-width="1.5"/>
-          <!-- 第三圈纹路 -->
           <path d="M50 39 C44 39 39 44 39 50 C39 56 44 61 50 61 C56 61 61 56 61 50 C61 44 56 39 50 39 Z" stroke="currentColor" fill="none" stroke-width="1.4"/>
-          <!-- 中心纹路 -->
           <path d="M50 47 C48 47 47 48 47 50 C47 52 48 53 50 53 C52 53 53 52 53 50 C53 48 52 47 50 47 Z" stroke="currentColor" fill="none" stroke-width="1.2"/>
-          <!-- 指纹脊线细节 -->
           <path d="M38 23 C43 17 50 14 57 17" stroke="currentColor" fill="none" stroke-width="1.2"/>
           <path d="M30 35 C33 27 40 21 50 19" stroke="currentColor" fill="none" stroke-width="1.2"/>
           <path d="M70 42 C72 48 72 55 69 62" stroke="currentColor" fill="none" stroke-width="1.2"/>
           <path d="M26 60 C28 67 34 74 43 78" stroke="currentColor" fill="none" stroke-width="1.2"/>
           <path d="M61 79 C68 76 74 70 78 62" stroke="currentColor" fill="none" stroke-width="1.2"/>
-          <!-- 中心小点 -->
           <circle cx="50" cy="50" r="2.2" fill="#c9a84c" stroke="none"/>
         </svg>
       </div>
       <div class="hold-hint">长按指纹 · 进入天命</div>
     </div>
 
-    <!-- ========== 3. 过场动画：梵蒂冈旗帜与十字架 ========== -->
+    <!-- 3. 过场动画 -->
     <div class="transition-screen" id="transitionScreen">
-      <!-- 梵蒂冈国旗 SVG -->
       <svg class="vatican-flag" viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg">
-        <!-- 左半黄，右半白 -->
         <rect x="0" y="0" width="150" height="200" fill="#FFE100" />
         <rect x="150" y="0" width="150" height="200" fill="#FFFFFF" />
-        <!-- 右侧徽章：交叉的钥匙与三重冕 -->
         <g transform="translate(225, 100)">
-          <!-- 三重冕 -->
           <path d="M-28 -30 L-20 -58 L0 -65 L20 -58 L28 -30 L0 -38 Z" fill="#FFFFFF" stroke="#C9A84C" stroke-width="2"/>
           <path d="M-22 -30 L-16 -50 L0 -56 L16 -50 L22 -30 L0 -36 Z" fill="#FFFFFF" stroke="#C9A84C" stroke-width="1.5"/>
           <circle cx="0" cy="-62" r="4" fill="#C9A84C"/>
-          <!-- 交叉的钥匙（金色与银色） -->
           <path d="M-30 10 L30 -40" stroke="#C9A84C" stroke-width="5" stroke-linecap="round"/>
           <path d="M30 10 L-30 -40" stroke="#A0A0A0" stroke-width="5" stroke-linecap="round"/>
           <circle cx="-30" cy="10" r="7" fill="#C9A84C" stroke="#B8942E" stroke-width="1.5"/>
           <circle cx="30" cy="10" r="7" fill="#C0C0C0" stroke="#888" stroke-width="1.5"/>
-          <!-- 钥匙齿 -->
           <rect x="-38" y="4" width="10" height="6" fill="#C9A84C" />
           <rect x="28" y="4" width="10" height="6" fill="#C0C0C0" />
         </g>
       </svg>
 
-      <!-- 十字架与光环 -->
       <div class="cross-row">
         <span class="small-cross">✝</span>
         <span class="cross-symbol">✞</span>
@@ -671,14 +646,13 @@
       <div class="transition-text">Sancta Sedes · 天命永恒</div>
     </div>
 
-    <!-- ========== 4. 主内容 ========== -->
+    <!-- 4. 主内容 -->
     <div class="main-content" id="mainContent">
       <div class="header-title">
         <h1>天命</h1>
         <p>PROVIDENCE · 梵蒂冈 · 普世圣座</p>
       </div>
 
-      <!-- 四个导航框（横排） -->
       <div class="nav-bar">
         <div class="nav-btn active" data-target="history">
           <svg viewBox="0 0 24 24" width="24" height="24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
@@ -698,9 +672,7 @@
         </div>
       </div>
 
-      <!-- 内容区 -->
       <div class="content-panel">
-        <!-- 天命历史 -->
         <div class="card" id="content-history">
           <div class="card-emblem">✠</div>
           <h2>
@@ -715,7 +687,6 @@
           </div>
         </div>
 
-        <!-- 武装力量 -->
         <div class="card hidden" id="content-military">
           <div class="card-emblem">⚔️</div>
           <h2>
@@ -732,7 +703,6 @@
           <p style="margin-top:1rem; font-size:0.95rem; color:#b8a87c;">—— 他们是天命对抗丝构体的重要力量。</p>
         </div>
 
-        <!-- 主教 -->
         <div class="card hidden" id="content-bishop">
           <div class="card-emblem">🕊️</div>
           <h2>
@@ -747,4 +717,20 @@
             <strong>治世功绩</strong>
             <span>在卡莲的带领下，天命将主的教义几乎带到了全世界。虽然在19世纪末澳洲爆发叛乱并宣布独立，但卡莲主教率领的天命仍然屹立不倒。</span>
             <strong>民间评价</strong>
-            <span>信众称他为“不灭的牧者”，亦有人私下议论他的任性——但无人否认，他是
+            <span>信众称他为“不灭的牧者”，亦有人私下议论他的任性——但无人否认，他是天命漫长历史中最具生命力的领袖。</span>
+            <strong>现状</strong>
+            <span>直到2026年，主教仍然统治着天命。</span>
+          </div>
+        </div>
+
+        <div class="card hidden" id="content-events">
+          <div class="card-emblem">📜</div>
+          <h2>
+            <svg viewBox="0 0 24 24" width="24" height="24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+            重要事件
+          </h2>
+          <p>对天命组织而言，以下事件具有极其重要的历史意义，它们塑造了天命的道路，也改变了世界的走向。</p>
+
+          <div class="event-item">
+            <h3><span class="event-date">1453年</span> 对大明的失败远征</h3>
+            <p>天命为将福音传入东方，组织了一支庞大的远征军前往大明。然而，由于水土不服、补给困难以及对当地形势的误判，远征最终惨败。这次失败让天命意识到，信仰的传播不能仅靠武力，更需要耐心与智慧。此后天命调整了
