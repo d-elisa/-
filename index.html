@@ -463,13 +463,12 @@
       var isPressed = false;
       var isActivated = false;
 
-      // 点击圣经文字页任意处 → 进入指纹页面
-      introScreen.addEventListener('click', function() {
+      // 点击/触摸圣经文字页任意处 → 进入指纹页面
+      function goToFingerprint(e) {
+        if (e) e.preventDefault();
         introScreen.classList.add('hidden');
         fingerprintArea.classList.add('active');
-      });
-      // 触摸同样支持
-      introScreen.addEventListener('touchstart', function(e) {
-        e.preventDefault();
-        introScreen.classList.add('hidden');
-        fingerprintArea.classList.add('active
+      }
+
+      introScreen.addEventListener('click', goToFingerprint);
+      introScreen.addEventListener('touchstart', goToFingerprint,
