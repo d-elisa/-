@@ -32,23 +32,14 @@
       z-index: 10; padding: 1rem;
     }
 
-    /* ========== 阶段容器 ========== */
-    .stage {
-      position: absolute; inset: 0;
-      display: none;
-      flex-direction: column; align-items: center; justify-content: center;
-      z-index: 100;
-      padding: 1.5rem;
-    }
-
-    .app[data-stage="finger"]  .stage-finger  { display: flex; }
-    .app[data-stage="transit"] .stage-transit { display: flex; }
-    .app[data-stage="main"]    .stage-main    { display: flex; }
-
     /* ========== 指纹页 ========== */
-    .stage-finger {
+    .fingerprint-page {
+      position: absolute; inset: 0;
+      display: flex;
+      flex-direction: column; align-items: center; justify-content: center;
       background: radial-gradient(circle at center, #0e2b3d 0%, #05131f 100%);
       z-index: 105;
+      padding: 1.5rem;
       overflow: hidden;
     }
 
@@ -57,7 +48,6 @@
     .fp-deco.cross-left { bottom: 10%; left: 4%; font-size: 4rem; transform: rotate(-15deg); }
     .fp-deco.cross-right { bottom: 16%; right: 5%; font-size: 3.5rem; transform: rotate(10deg); }
 
-    /* 连接状态文字 */
     .connection-lines {
       display: flex;
       flex-direction: column;
@@ -80,7 +70,6 @@
       transition: opacity 0.5s ease, transform 0.5s ease;
       font-family: 'Georgia', 'Times New Roman', serif;
     }
-
     .conn-line.show { opacity: 1; transform: translateY(0); }
     .conn-line.success { color: #f5e7b0; text-shadow: 0 0 12px #d4af37; }
 
@@ -143,7 +132,10 @@
     }
 
     /* ========== 过场 ========== */
-    .stage-transit {
+    .transition-page {
+      position: absolute; inset: 0;
+      display: none;
+      flex-direction: column; align-items: center; justify-content: center;
       background: radial-gradient(circle at center, #0e2b3d 0%, #05131f 100%);
       z-index: 120;
       pointer-events: none;
@@ -185,17 +177,18 @@
     .cross-row .small-cross { font-size: 2rem; color: #c9a84c; opacity: 0.6; animation: crossGlow 3s ease-in-out infinite 0.5s; }
 
     /* ========== 主内容 ========== */
-    .stage-main {
+    .main-page {
+      position: absolute; inset: 0;
+      display: none;
+      flex-direction: column;
       z-index: 50;
-      justify-content: flex-start;
-      padding: 1rem 0.8rem 2rem;
       overflow-y: auto;
-      pointer-events: auto;
+      padding: 1rem 0.8rem 2rem;
       scrollbar-width: thin; scrollbar-color: #a48c4b #0a1f2e;
     }
-    .stage-main::-webkit-scrollbar { width: 6px; }
-    .stage-main::-webkit-scrollbar-track { background: #0a1f2e; }
-    .stage-main::-webkit-scrollbar-thumb { background: #a48c4b; border-radius: 4px; }
+    .main-page::-webkit-scrollbar { width: 6px; }
+    .main-page::-webkit-scrollbar-track { background: #0a1f2e; }
+    .main-page::-webkit-scrollbar-thumb { background: #a48c4b; border-radius: 4px; }
 
     .header-title { text-align: center; margin-top: 0.5rem; margin-bottom: 1.2rem; flex-shrink: 0; }
     .header-title h1 {
@@ -294,15 +287,13 @@
 <body>
   <div class="vatican-bg"></div>
 
-  <!-- 默认直接进入指纹阶段 -->
-  <div class="app" id="app" data-stage="finger">
-    <!-- ===== 指纹页 ===== -->
-    <div class="stage stage-finger" id="stageFinger">
+  <div class="app">
+    <!-- ===== 指纹页 (默认显示) ===== -->
+    <div class="fingerprint-page" id="fingerprintPage">
       <div class="fp-deco cross-top">✝</div>
       <div class="fp-deco cross-left">✝</div>
       <div class="fp-deco cross-right">✝</div>
 
-      <!-- 四行连接状态文字 -->
       <div class="connection-lines" id="connectionLines">
         <div class="conn-line" data-line="0">正在进入服务器</div>
         <div class="conn-line" data-line="1">正在连接内网</div>
@@ -333,7 +324,7 @@
     </div>
 
     <!-- ===== 过场 ===== -->
-    <div class="stage stage-transit" id="stageTransit">
+    <div class="transition-page" id="transitionPage">
       <svg class="vatican-flag" viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg">
         <rect x="0" y="0" width="150" height="200" fill="#FFE100" />
         <rect x="150" y="0" width="150" height="200" fill="#FFFFFF" />
@@ -358,7 +349,7 @@
     </div>
 
     <!-- ===== 主内容 ===== -->
-    <div class="stage stage-main" id="stageMain">
+    <div class="main-page" id="mainPage">
       <div class="header-title">
         <h1>天命</h1>
         <p>PROVIDENCE · 梵蒂冈 · 普世圣座</p>
@@ -458,28 +449,41 @@
 
   <script>
     (function() {
-      var app = document.getElementById('app');
+      var fingerprintPage = document.getElementById('fingerprintPage');
+      var transitionPage = document.getElementById('transitionPage');
+      var mainPage = document.getElementById('mainPage');
       var fingerprint = document.getElementById('fingerprint');
-      var connectionLines = document.querySelectorAll('.conn-line');
+      var connLines = document.querySelectorAll('.conn-line');
 
       var pressTimer = null;
-      var longPressDuration = 1500;
+      var lineTimers = [];
       var isPressed = false;
       var isActivated = false;
-      var lineTimers = [];
 
-      function resetConnectionLines() {
-        connectionLines.forEach(function(el) {
-          el.classList.remove('show', 'success');
-        });
+      /* ---------- 连接文字管理 ---------- */
+      function resetConnLines() {
+        connLines.forEach(function(el) { el.classList.remove('show', 'success'); });
         lineTimers.forEach(function(t) { clearTimeout(t); });
         lineTimers = [];
       }
 
-      function showConnectionLines() {
-        resetConnectionLines();
-        connectionLines.forEach(function(el, index) {
-          var timer = setTimeout(function() {
+      function showConnLines() {
+        resetConnLines();
+        connLines.forEach(function(el, i) {
+          var t = setTimeout(function() {
             el.classList.add('show');
-            if (index === 3) el.classList.add('success');
-          },
+            if (i === 3) el.classList.add('success');
+          }, i * 300);
+          lineTimers.push(t);
+        });
+      }
+
+      /* ---------- 指纹长按 ---------- */
+      function startPress(e) {
+        e.preventDefault();
+        if (isActivated) return;
+        isPressed = true;
+        fingerprint.classList.add('pressed');
+        showConnLines();
+
+        // 清除旧定时器（避免重复
