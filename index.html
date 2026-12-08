@@ -32,13 +32,14 @@
       z-index: 10; padding: 1rem;
     }
 
-    /* ===== 1. 圣经文字 ===== */
+    /* ===== 1. 圣经文字（点击进入指纹页） ===== */
     .intro-screen {
       position: absolute; inset: 0;
       display: flex; flex-direction: column; align-items: center; justify-content: center;
       text-align: center;
       background: radial-gradient(circle at center, #0e2b3d 0%, #05131f 100%);
       z-index: 100; padding: 1.5rem;
+      cursor: pointer;
     }
     .intro-screen.hidden { display: none !important; }
 
@@ -53,6 +54,17 @@
       background: rgba(0,0,0,0.25); backdrop-filter: blur(2px);
     }
     .bible-verse span { display: block; font-size: 0.8em; color: #b8a87c; margin-top: 1rem; letter-spacing: 0.2em; }
+
+    .click-hint {
+      color: #b8a87c;
+      font-size: 0.7rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      margin-top: 2.5rem;
+      opacity: 0.7;
+      animation: hintPulse 2s ease-in-out infinite;
+    }
+    @keyframes hintPulse { 0%,100% { opacity: 0.4; } 50% { opacity: 0.9; } }
 
     /* ===== 2. 指纹区域 ===== */
     .fingerprint-area {
@@ -263,6 +275,7 @@
       .cross-symbol { font-size: 3rem; }
       .cross-row .small-cross { font-size: 1.5rem; }
       .transition-text { font-size: 0.75rem; }
+      .click-hint { font-size: 0.6rem; margin-top: 1.8rem; }
     }
     @media (max-width: 380px) {
       .nav-btn { font-size: 0.6rem; min-width: 65px; padding: 0.5rem 0.2rem; }
@@ -274,7 +287,7 @@
   <div class="vatican-bg"></div>
 
   <div class="app">
-    <!-- 1. 圣经文字 -->
+    <!-- 1. 圣经文字（点击进入指纹页） -->
     <div class="intro-screen" id="introScreen">
       <div class="bible-verse">
         “我又看见一个新天新地，<br>
@@ -282,6 +295,7 @@
         海也不再有了。”<br>
         <span>—— 启示录 21:1</span>
       </div>
+      <div class="click-hint">点击任意处 · 继续</div>
     </div>
 
     <!-- 2. 指纹区域 -->
@@ -449,29 +463,13 @@
       var isPressed = false;
       var isActivated = false;
 
-      // 圣经文字显示 2.8 秒后，隐藏并显示指纹区域
-      setTimeout(function() {
+      // 点击圣经文字页任意处 → 进入指纹页面
+      introScreen.addEventListener('click', function() {
         introScreen.classList.add('hidden');
         fingerprintArea.classList.add('active');
-      }, 2800);
-
-      function startPress(e) {
+      });
+      // 触摸同样支持
+      introScreen.addEventListener('touchstart', function(e) {
         e.preventDefault();
-        if (isActivated) return;
-        isPressed = true;
-        fingerprint.classList.add('pressed');
-
-        if (pressTimer) clearTimeout(pressTimer);
-
-        pressTimer = setTimeout(function() {
-          if (isPressed && !isActivated) {
-            isActivated = true;
-            fingerprint.classList.remove('pressed');
-            fingerprintArea.classList.remove('active');
-            transitionScreen.classList.add('active');
-
-            // 过场动画展示 3 秒后进入主内容
-            setTimeout(function() {
-              transitionScreen.classList.remove('active');
-              mainContent.classList.add('visible');
-            }, 3000);
+        introScreen.classList.add('hidden');
+        fingerprintArea.classList.add('active
