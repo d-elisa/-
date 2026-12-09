@@ -173,7 +173,7 @@
 
     .nav-bar {
       display: flex; flex-direction: row; flex-wrap: nowrap;
-      justify-content: center; align-items: stretch; gap: 0.7rem;
+      justify-content: center; align-items: stretch; gap: 0.5rem;
       margin-bottom: 2rem; flex-shrink: 0; width: 100%;
       padding: 0 0.3rem; overflow-x: auto;
       -webkit-overflow-scrolling: touch; scrollbar-width: none;
@@ -181,20 +181,20 @@
     .nav-bar::-webkit-scrollbar { display: none; }
 
     .nav-btn {
-      flex: 1 1 0; min-width: 90px;
+      flex: 1 1 0; min-width: 80px;
       background: rgba(8,28,42,0.8); backdrop-filter: blur(6px);
       border: 1px solid #7c6a3a; border-radius: 2px;
       box-shadow: 0 6px 20px rgba(0,0,0,0.5), 0 0 12px rgba(200,170,70,0.15);
-      padding: 0.7rem 0.4rem; color: #d8cfb0; cursor: pointer;
+      padding: 0.6rem 0.3rem; color: #d8cfb0; cursor: pointer;
       text-align: center; transition: all 0.25s;
       display: flex; flex-direction: column; align-items: center; justify-content: center;
-      gap: 0.3rem; font-size: 0.75rem; letter-spacing: 0.04em;
+      gap: 0.25rem; font-size: 0.7rem; letter-spacing: 0.03em;
       position: relative; user-select: none; -webkit-tap-highlight-color: transparent;
       white-space: nowrap;
     }
     .nav-btn:hover { border-color: #c9a84c; box-shadow: 0 8px 26px rgba(0,0,0,0.7), 0 0 24px #c9a84c88; transform: translateY(-3px); }
     .nav-btn.active { border-color: #f0e2b0; box-shadow: 0 0 30px #c9a84c, inset 0 0 18px #1e4a66; background: rgba(16,48,70,0.9); color: #f5e7b0; }
-    .nav-btn svg { width: 1.1rem; height: 1.1rem; fill: #c9a84c; flex-shrink: 0; }
+    .nav-btn svg { width: 1rem; height: 1rem; fill: #c9a84c; flex-shrink: 0; }
     .nav-btn.active svg { fill: #f5e7b0; }
     .nav-btn.hidden-by-role { display: none !important; }
 
@@ -227,7 +227,7 @@
     .card .highlight { color: #f5e7b0; font-weight: 500; border-bottom: 1px dotted #b89f5c; }
     .card-emblem { text-align: center; font-size: 2.4rem; line-height: 1; margin-bottom: 0.8rem; opacity: 0.75; color: #b8a45c; }
 
-    /* 支部与分部样式 */
+    /* 支部与分部 */
     .branch-section { margin-bottom: 1.8rem; }
     .branch-section h3 {
       color: #e6d5a8; font-size: 1.15rem; font-weight: 500;
@@ -262,6 +262,25 @@
     .internal-only-block p { font-size: 0.95rem; line-height: 1.7; }
     .internal-only-block .sub-highlight { color: #e6d5a8; font-weight: 500; }
 
+    /* 重要人员 */
+    .person-item {
+      margin-bottom: 1.8rem;
+      padding-bottom: 1.2rem;
+      border-bottom: 1px dashed #a48c4b66;
+    }
+    .person-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+    .person-item h3 {
+      color: #e6d5a8; font-size: 1.2rem; margin-bottom: 0.6rem;
+      font-weight: 500; letter-spacing: 0.04em;
+      display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;
+    }
+    .person-item h3 .person-title {
+      font-size: 0.75rem; color: #c9a84c; letter-spacing: 0.1em;
+      font-weight: 400; border: 1px solid #c9a84c66;
+      padding: 0.15rem 0.5rem; border-radius: 2px;
+    }
+    .person-item p { font-size: 0.95rem; line-height: 1.7; margin-bottom: 0.5rem; }
+
     .event-item { margin-bottom: 1.8rem; padding-bottom: 1.2rem; border-bottom: 1px dashed #a48c4b66; }
     .event-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
     .event-item h3 { color: #e6d5a8; font-size: 1.2rem; margin-bottom: 0.5rem; font-weight: 500; letter-spacing: 0.04em; }
@@ -273,13 +292,14 @@
       .login-buttons { gap: 1rem; }
       .login-btn { min-width: 140px; padding: 0.9rem 1.2rem; font-size: 0.9rem; }
       .card { padding: 1.4rem 1.1rem; }
-      .nav-btn { font-size: 0.65rem; padding: 0.5rem 0.2rem; min-width: 70px; gap: 0.2rem; }
-      .nav-btn svg { width: 0.9rem; height: 0.9rem; }
+      .nav-btn { font-size: 0.55rem; padding: 0.4rem 0.15rem; min-width: 60px; gap: 0.15rem; }
+      .nav-btn svg { width: 0.8rem; height: 0.8rem; }
       .branch-section h3 { font-size: 1rem; }
+      .person-item h3 { font-size: 1.05rem; }
     }
     @media (max-width: 380px) {
-      .nav-btn { font-size: 0.55rem; min-width: 60px; padding: 0.4rem 0.1rem; }
-      .nav-btn svg { width: 0.8rem; height: 0.8rem; }
+      .nav-btn { font-size: 0.5rem; min-width: 52px; padding: 0.35rem 0.1rem; }
+      .nav-btn svg { width: 0.7rem; height: 0.7rem; }
     }
   </style>
 </head>
@@ -335,6 +355,10 @@
         <div class="nav-btn" data-target="branches">
           <svg viewBox="0 0 24 24" width="24" height="24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
           支部与分部
+        </div>
+        <div class="nav-btn" data-target="people">
+          <svg viewBox="0 0 24 24" width="24" height="24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+          重要人员
         </div>
         <div class="nav-btn" data-target="events" id="navEvents">
           <svg viewBox="0 0 24 24" width="24" height="24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
@@ -436,12 +460,53 @@
             </ul>
           </div>
 
-          <!-- 内部人员专属信息 -->
           <div class="internal-only-block" id="internalBranchInfo">
             <h3>内部资料 · 远东支部</h3>
             <p><span class="sub-highlight">圣芙蕾雅学园</span> 位于北海道，是天命在远东支部设立的特殊教育机构，专门培养女武神与骑士。学园历史悠久，与天命欧洲总部保持直接联络。</p>
             <p><span class="sub-highlight">德丽莎·阿波卡利斯</span> —— 卡莲主教的女儿（或孙女），现任圣芙蕾雅学园校长。她在学园中为天命培养了好几届女武神与骑士，同时也是天命认证的 <span class="sub-highlight">S级女武神</span>。</p>
             <p><span class="sub-highlight">爱酱</span> —— 德丽莎的私人助手，由天命首席科学家赞达尔先生在她出生时制造并陪伴其左右的仿生机器人。爱酱拥有自我意识，能感受到痛、饿、苦等情感，如同真人一般。</p>
+          </div>
+        </div>
+
+        <!-- 重要人员 -->
+        <div class="card hidden" id="content-people">
+          <div class="card-emblem">👤</div>
+          <h2>
+            <svg viewBox="0 0 24 24" width="24" height="24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+            重要人员
+          </h2>
+          <p>以下为天命组织历史上具有重要地位的人物。</p>
+
+          <div class="person-item">
+            <h3>奥托·阿波卡利斯 <span class="person-title">圣女</span></h3>
+            <p>天命的圣女。其牺牲是东征失败后天命内部斗争所导致的悲惨结果，是天命的重大损失。</p>
+            <div class="internal-only-block" id="ottoInternal">
+              <p><span class="sub-highlight">内部补充：</span>其真正死因并非权力斗争的结果，而是在被判刑之时，为保护民众被丝构体所杀。</p>
+            </div>
+          </div>
+
+          <div class="person-item">
+            <h3>赞达尔·壹·桑园 <span class="person-title">首席科学家</span></h3>
+            <p>天命首席科学家，为天命带来了休伯利安号等重要科技。曾用名奥本海默，是爱酱的父亲。</p>
+            <div class="internal-only-block" id="zandarInternal">
+              <p><span class="sub-highlight">内部补充：</span>除休伯利安号外，在其称呼自己为奥本海默的时候，为天命带来了一个伤害巨大的武器。在研发成功之后，资料被销毁。并且除爱酱外，还有3个和爱酱一样的“孩子”。</p>
+            </div>
+          </div>
+
+          <div class="person-item">
+            <h3>丽塔·洛丝威瑟 <span class="person-title">S级女武神</span></h3>
+            <p>天命S级女武神，是主教最锋利的镰刀，但其人十分友好，是新闻的常客。</p>
+            <div class="internal-only-block" id="ritaInternal">
+              <p><span class="sub-highlight">内部补充：</span>作为主教的黑手套，不要被她看似白莲花的外表所欺骗。</p>
+            </div>
+          </div>
+
+          <div class="person-item">
+            <h3>瓦尔特·扬 <span class="person-title">北美支部领导人</span></h3>
+            <p>北美支部的领导人。</p>
+            <div class="internal-only-block" id="weltInternal">
+              <p><span class="sub-highlight">内部补充：</span>与主教的私人关系并不算好，其手下的人为远东支部曾带来一些不好的事。</p>
+            </div>
           </div>
         </div>
 
@@ -462,102 +527,3 @@
           <div class="event-item">
             <h3><span class="event-date">1955年</span> 苏联丝构体研究与大崩坏</h3>
             <p>苏联为了研究天命前远东支部留下的丝构体资料，在秘密实验室中进行了危险实验，最终引发了第一次大崩坏。这场灾难让世界重新认识到天命的重要性，也让苏联恢复了与天命的合作关系。原本就已掌握进全世界的天命，再一次有了重回俄罗斯大地的希望。</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <script>
-    (function() {
-      var loginPage = document.getElementById('loginPage');
-      var mainPage = document.getElementById('mainPage');
-      var guestBtn = document.getElementById('guestBtn');
-      var internalBtn = document.getElementById('internalBtn');
-      var internalInputArea = document.getElementById('internalInputArea');
-      var internalInput = document.getElementById('internalInput');
-      var internalSubmit = document.getElementById('internalSubmit');
-      var internalError = document.getElementById('internalError');
-      var navEvents = document.getElementById('navEvents');
-      var internalBranchInfo = document.getElementById('internalBranchInfo');
-
-      var navBtns = document.querySelectorAll('.nav-btn');
-      var panels = {
-        history: document.getElementById('content-history'),
-        military: document.getElementById('content-military'),
-        bishop: document.getElementById('content-bishop'),
-        branches: document.getElementById('content-branches'),
-        events: document.getElementById('content-events')
-      };
-
-      var CORRECT_CODE = 'TM-VYN-001';
-
-      function switchPanel(targetKey) {
-        Object.keys(panels).forEach(function(key) {
-          if (panels[key]) panels[key].classList.add('hidden');
-        });
-        if (panels[targetKey]) panels[targetKey].classList.remove('hidden');
-        navBtns.forEach(function(btn) {
-          btn.classList.toggle('active', btn.dataset.target === targetKey);
-        });
-      }
-
-      function enterAsGuest() {
-        // 游客：隐藏重要事件按钮，隐藏内部资料
-        navEvents.classList.add('hidden-by-role');
-        internalBranchInfo.classList.remove('visible');
-        loginPage.style.display = 'none';
-        mainPage.classList.add('visible');
-        switchPanel('history');
-      }
-
-      function enterAsInternal() {
-        // 内部人员：显示所有按钮和内部资料
-        navEvents.classList.remove('hidden-by-role');
-        internalBranchInfo.classList.add('visible');
-        loginPage.style.display = 'none';
-        mainPage.classList.add('visible');
-        switchPanel('history');
-      }
-
-      guestBtn.addEventListener('click', enterAsGuest);
-
-      internalBtn.addEventListener('click', function() {
-        internalInputArea.classList.add('active');
-        internalError.textContent = '';
-        internalInput.value = '';
-        internalInput.focus();
-      });
-
-      function verifyInternalCode() {
-        var val = internalInput.value.trim().toUpperCase();
-        if (val === CORRECT_CODE) {
-          internalError.textContent = '';
-          enterAsInternal();
-        } else {
-          internalError.textContent = '访问码错误，请重试。';
-          internalInput.value = '';
-          internalInput.focus();
-        }
-      }
-
-      internalSubmit.addEventListener('click', verifyInternalCode);
-
-      internalInput.addEventListener('keydown', function(e) {
-        if (e.key === 'Enter') {
-          verifyInternalCode();
-        }
-      });
-
-      navBtns.forEach(function(btn) {
-        btn.addEventListener('click', function() {
-          var target = btn.dataset.target;
-          if (target && panels[target]) {
-            switchPanel(target);
-          }
-        });
-      });
-    })();
-  </script>
-</body>
-</html>
